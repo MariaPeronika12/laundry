@@ -72,3 +72,11 @@ HTML, CSS, dan JavaScript. Data pesanan, keranjang, booking, ulasan, transaksi, 
 ## Kontribusi
 
 Saran dan perbaikan sangat diterima. Buka *issue* di GitHub atau kirim *pull request* dengan deskripsi singkat perubahan Anda.
+
+## Cara deploy ke GitHub Pages
+
+1. Unggah semua file ke repositori GitHub (di akar, bukan di dalam subfolder).
+2. Buka **Settings → Pages**.
+3. Pada **Source**, pilih **Deploy from a branch**.
+4. Pilih branch **main** dan folder **/ (root)**, lalu klik **Save**.
+5. Tunggu satu sampai dua menit. Alamat situs muncul di bagian atas halaman Pages.
