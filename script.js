@@ -119,6 +119,8 @@
   var KEY="bilas_booking",st=document.getElementById("bk-status"),tgl=document.getElementById("bk-tgl");
   var n=new Date();
   tgl.min=n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0");
+  var besok=new Date(n.getTime()+86400000);
+  tgl.value=besok.getFullYear()+"-"+String(besok.getMonth()+1).padStart(2,"0")+"-"+String(besok.getDate()).padStart(2,"0");
   var v=function(i){return document.getElementById(i).value.trim()};
   f.addEventListener("submit",function(e){
     e.preventDefault();
