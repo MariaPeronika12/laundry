@@ -122,11 +122,13 @@
   var besok=new Date(n.getTime()+86400000);
   tgl.value=besok.getFullYear()+"-"+String(besok.getMonth()+1).padStart(2,"0")+"-"+String(besok.getDate()).padStart(2,"0");
   var v=function(i){return document.getElementById(i).value.trim()};
+  try{var kt=JSON.parse(localStorage.getItem("bilas_kontak"));if(kt){document.getElementById("bk-nama").value=kt.nama||"";document.getElementById("bk-hp").value=kt.hp||""}}catch(e){}
   f.addEventListener("submit",function(e){
     e.preventDefault();
     var d={nama:v("bk-nama"),hp:v("bk-hp"),alamat:v("bk-alamat"),tgl:v("bk-tgl"),jam:v("bk-jam"),catatan:v("bk-catatan")};
     if(!d.nama||!d.hp||!d.alamat||!d.tgl){st.textContent="Lengkapi nama, nomor HP, alamat, dan tanggal jemput.";return}
     if(!/^[0-9+\-\s]{8,16}$/.test(d.hp)){st.textContent="Nomor HP tidak valid.";return}
+    try{localStorage.setItem("bilas_kontak",JSON.stringify({nama:d.nama,hp:d.hp}))}catch(x){}
     var kode="BK-"+Math.floor(1000+Math.random()*9000);
     try{var l=JSON.parse(localStorage.getItem(KEY))||[];l.unshift(Object.assign({kode:kode},d));localStorage.setItem(KEY,JSON.stringify(l.slice(0,10)))}catch(x){}
     var teks="Halo Bilas Laundry, saya mau booking jemput cucian ("+kode+"):\n- Nama: "+d.nama+"\n- HP: "+d.hp+"\n- Alamat: "+d.alamat+"\n- Jemput: "+d.tgl+", "+d.jam+(d.catatan?"\n- Catatan: "+d.catatan:"");
