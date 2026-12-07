@@ -2,6 +2,13 @@
 
 Semua perubahan penting pada proyek Bilas Laundry dicatat di sini.
 
+## Versi 3.2 – Kemudahan pemesanan
+- Tanggal jemput di form booking terisi otomatis dengan tanggal besok
+- Nama dan nomor HP di form booking diingat browser
+- Tambah warna scrollbar pink
+- Perbarui halaman 404 dengan tombol hubungi kami
+- Perbarui README dengan panduan deploy GitHub Pages dan fitur terbaru
+
 ## Versi 3.1 – Peta dan penyempurnaan
 - Tambah peta Google Maps di bagian kontak
 - Tambah tombol bagikan situs dan pintasan keyboard / untuk cari FAQ
