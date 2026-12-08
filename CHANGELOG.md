@@ -2,6 +2,15 @@
 
 Semua perubahan penting pada proyek Bilas Laundry dicatat di sini.
 
+## Versi 3.3 – PWA, SEO & Deploy Otomatis
+- Tambah **Progressive Web App** support: manifest, service worker, icons, installable
+- Tambah **Structured Data (JSON-LD)** LocalBusiness untuk SEO lokal
+- Tambah **Open Graph & Twitter Cards** untuk preview media sosial
+- Tambah **GitHub Actions workflow** untuk deploy otomatis ke GitHub Pages
+- Perbaiki favicon & icons (SVG, ICO, PNG 192/512, maskable)
+- Tambah `LICENSE` file (MIT)
+- Perbarui README dengan badge, fitur PWA/SEO, struktur file lengkap
+
 ## Versi 3.2 – Kemudahan pemesanan
 - Tanggal jemput di form booking terisi otomatis dengan tanggal besok
 - Nama dan nomor HP di form booking diingat browser
