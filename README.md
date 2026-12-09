@@ -2,10 +2,6 @@
 
 Website sederhana untuk usaha laundry: hitung biaya, keranjang pesanan, booking jemput, paket langganan, lacak status cucian, dan halaman admin untuk mencatat transaksi. Dibuat dengan HTML, CSS, dan JavaScript murni (tanpa framework).
 
-![Deploy](https://github.com/MariaPeronika12/laundry/actions/workflows/deploy.yml/badge.svg)
-![License](https://img.shields.io/badge/license-MIT-blue.svg)
-![PWA](https://img.shields.io/badge/PWA-ready-brightgreen.svg)
-
 **Demo:** https://mariaperonika12.github.io/laundry/
 
 ## Fitur untuk pelanggan
@@ -32,14 +28,6 @@ Website sederhana untuk usaha laundry: hitung biaya, keranjang pesanan, booking 
 - Animasi muncul saat halaman digulir (mati otomatis jika perangkat meminta gerakan dikurangi)
 - Judul tab berubah saat ditinggal, halaman `404.html` kustom, dan pesan cadangan jika JavaScript mati
 - Tampilan responsif untuk HP dan komputer
-
-**PWA & SEO**
-- **Progressive Web App**: bisa di-install di HP/desktop, bekerja offline dengan service worker
-- **Structured data (JSON-LD)**: schema.org LocalBusiness untuk SEO lokal
-- **Open Graph & Twitter Cards**: preview bagus saat dibagikan ke media sosial
-- **Favicon & icons** lengkap (SVG, ICO, PNG 192/512, maskable)
-- **Web App Manifest** dengan shortcuts ke fitur utama
-- **Robots.txt & sitemap.xml** untuk mesin pencari
 
 ## Fitur untuk pemilik (admin)
 
@@ -73,19 +61,13 @@ HTML, CSS, dan JavaScript. Data pesanan, keranjang, booking, ulasan, transaksi, 
 - `admin.html`: halaman admin booking dan transaksi
 - `bootstrap.html`: versi sederhana memakai Bootstrap
 - `404.html`: halaman tidak ditemukan
+- `syarat.html`: halaman syarat dan ketentuan
 - `style.css`: tampilan
 - `script.js`: kalkulator, keranjang, booking, pesanan, lacak status, ulasan, tema, dan animasi
-- `sw.js`: service worker untuk PWA offline
-- `manifest.json`: web app manifest
-- `favicon.svg`: ikon vektor (maskable)
-- `favicon.ico`: ikon fallback
-- `icon-192.png`, `icon-512.png`: ikon PWA
 - `robots.txt`: pengaturan penelusuran mesin pencari
-- `sitemap.xml`: peta situs untuk SEO
 - `CHANGELOG.md`: riwayat perubahan
 - `.gitignore`: daftar file yang tidak diunggah ke Git
 - `LICENSE`: lisensi MIT
-- `.github/workflows/deploy.yml`: GitHub Actions untuk deploy otomatis ke GitHub Pages
 
 ## Mengubah data usaha
 
@@ -108,3 +90,7 @@ Saran dan perbaikan sangat diterima. Buka *issue* di GitHub atau kirim *pull req
 ## Pembuat
 
 Dibuat oleh [MariaPeronika12](https://github.com/MariaPeronika12) sebagai proyek website laundry.
+
+## Terakhir diperbarui
+
+9 Desember 2026
