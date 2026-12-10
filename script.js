@@ -328,3 +328,9 @@
   function simpan(){try{localStorage.setItem(K,JSON.stringify({l:l.selectedIndex,b:b.value,a:a.checked}))}catch(e){}}
   [l,b,a].forEach(function(x){x.addEventListener("input",simpan);x.addEventListener("change",simpan)});
 })();
+
+/* Tahun otomatis di footer */
+(function(){
+  var t=document.getElementById("tahun");
+  if(t)t.textContent=new Date().getFullYear();
+})();

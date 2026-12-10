@@ -230,3 +230,7 @@ button.btn{font:inherit;font-weight:600;cursor:pointer;width:100%}
 
 /* Warna scrollbar */
 html{scrollbar-color:var(--teal) var(--wash)}
+
+/* Tautan di footer */
+footer a{color:var(--teal);font-weight:600;text-decoration:none;margin:0 6px}
+footer a:hover{text-decoration:underline}
