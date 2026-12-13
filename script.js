@@ -349,3 +349,157 @@
   document.addEventListener("click",function(e){if(nav.classList.contains("open")&&!nav.contains(e.target)&&e.target!==btn)tutup()});
   document.addEventListener("keydown",function(e){if(e.key==="Escape")tutup()});
 })();
+
+/* Efek busa-busa sabun terbang dan animasi goyang-goyang */
+(function(){
+  var stage=document.getElementById("soap-stage"),btn=document.getElementById("busa-btn");
+  if(!stage)return;
+  var KEY="bilas_busa",reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var aktif=!reduced;
+  try{var saved=localStorage.getItem(KEY);if(saved==="0")aktif=false}catch(e){}
+  var TINT=["rgba(214,51,108,.22)","rgba(103,232,249,.28)","rgba(255,201,60,.22)","rgba(244,114,182,.26)"];
+  var MAX_BUSA=16,timer=null,lastTrail=0;
+
+  function syncUI(){
+    document.documentElement.classList.toggle("no-busa",!aktif);
+    if(btn){
+      btn.setAttribute("aria-pressed",aktif?"true":"false");
+      btn.title=aktif?"Jeda busa sabun terbang":"Aktifkan busa sabun terbang";
+    }
+  }
+
+  function goyangkan(el){
+    if(!el||reduced)return;
+    el.classList.remove("goyang");
+    void el.offsetWidth;
+    el.classList.add("goyang");
+  }
+
+  function buatBusa(xVw){
+    if(!aktif||reduced||document.hidden||stage.childElementCount>=MAX_BUSA)return;
+    var b=document.createElement("span");
+    b.className="soap-bubble";
+    var sz=18+Math.random()*42;
+    var dur=7.5+Math.random()*6;
+    var sway=(Math.random()>.5?1:-1)*(16+Math.random()*34);
+    var dx=(Math.random()-.5)*70;
+    b.style.setProperty("--sx",(xVw!=null?xVw:(4+Math.random()*92)).toFixed(1)+"vw");
+    b.style.setProperty("--sz",sz.toFixed(0)+"px");
+    b.style.setProperty("--dur",dur.toFixed(2)+"s");
+    b.style.setProperty("--sway",sway.toFixed(0)+"px");
+    b.style.setProperty("--dx",dx.toFixed(0)+"px");
+    b.style.setProperty("--tint",TINT[Math.floor(Math.random()*TINT.length)]);
+    stage.appendChild(b);
+    var dead=false;
+    function hapus(){if(!dead){dead=true;if(b.parentNode)b.parentNode.removeChild(b)}}
+    b.addEventListener("animationend",hapus);
+    setTimeout(hapus,dur*1000+300);
+  }
+
+  function semburBusa(x,y,jumlah){
+    if(!aktif||reduced)return;
+    for(var i=0;i<(jumlah||4);i++){
+      var p=document.createElement("span");
+      p.className="soap-puff";
+      var sz=10+Math.random()*16;
+      var px=(Math.random()-.5)*64;
+      var py=-26-Math.random()*54;
+      p.style.left=x+"px";
+      p.style.top=y+"px";
+      p.style.setProperty("--sz",sz.toFixed(0)+"px");
+      p.style.setProperty("--px",px.toFixed(0)+"px");
+      p.style.setProperty("--py",py.toFixed(0)+"px");
+      stage.appendChild(p);
+      (function(el){setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el)},980)})(p);
+    }
+  }
+
+  function pecahkanDi(x,y){
+    if(!aktif||reduced)return false;
+    var list=stage.querySelectorAll(".soap-bubble");
+    for(var i=list.length-1;i>=0;i--){
+      var r=list[i].getBoundingClientRect();
+      if(x>=r.left-8&&x<=r.right+8&&y>=r.top-8&&y<=r.bottom+8){
+        if(list[i].parentNode)list[i].parentNode.removeChild(list[i]);
+        var pop=document.createElement("span");
+        pop.className="soap-pop";
+        pop.style.left=(r.left+r.width/2)+"px";
+        pop.style.top=(r.top+r.height/2)+"px";
+        stage.appendChild(pop);
+        setTimeout(function(){if(pop.parentNode)pop.parentNode.removeChild(pop)},450);
+        semburBusa(r.left+r.width/2,r.top+r.height/2,5);
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function mulai(){
+    if(timer)clearInterval(timer);
+    if(!aktif||reduced)return;
+    for(var i=0;i<7;i++){
+      (function(idx){setTimeout(function(){buatBusa(6+idx*13+Math.random()*5)},idx*220)})(i);
+    }
+    timer=setInterval(function(){buatBusa()},950);
+  }
+
+  if(btn){
+    btn.addEventListener("click",function(){
+      aktif=!aktif;
+      try{localStorage.setItem(KEY,aktif?"1":"0")}catch(e){}
+      syncUI();
+      goyangkan(btn);
+      if(aktif){
+        mulai();
+        var r=btn.getBoundingClientRect();
+        semburBusa(r.left+r.width/2,r.top+r.height/2,6);
+      }else{
+        if(timer)clearInterval(timer);
+        stage.innerHTML="";
+      }
+    });
+  }
+
+  document.addEventListener("click",function(e){
+    if(!aktif||reduced)return;
+    var x=e.clientX,y=e.clientY;
+    if(x===0&&y===0)return;
+    var popped=pecahkanDi(x,y);
+    var target=e.target&&e.target.closest?e.target.closest(".btn,.card,.pk,.chip,.tema,.menu-btn,ol li,.testi figure,.hero-pills span"):null;
+    if(target){
+      goyangkan(target);
+      if(!popped)semburBusa(x,y,4);
+    }
+  });
+
+  document.addEventListener("pointermove",function(e){
+    if(!aktif||reduced||e.pointerType==="touch")return;
+    var now=Date.now();
+    if(now-lastTrail<240)return;
+    lastTrail=now;
+    if(stage.childElementCount<MAX_BUSA+4)semburBusa(e.clientX,e.clientY,1);
+  },{passive:true});
+
+  ["tambah","simpan","pakai"].forEach(function(id){
+    var el=document.getElementById(id);
+    if(!el)return;
+    el.addEventListener("click",function(){
+      goyangkan(el.closest(".calc,.cart"));
+      var r=el.getBoundingClientRect();
+      semburBusa(r.left+r.width/2,r.top,6);
+    });
+  });
+
+  ["formbooking","fulasan"].forEach(function(id){
+    var f=document.getElementById(id);
+    if(!f)return;
+    f.addEventListener("submit",function(){
+      goyangkan(f);
+      var r=f.getBoundingClientRect();
+      semburBusa(r.left+r.width/2,Math.max(80,r.top+40),7);
+    });
+  });
+
+  syncUI();
+  mulai();
+})();
