@@ -334,3 +334,18 @@
   var t=document.getElementById("tahun");
   if(t)t.textContent=new Date().getFullYear();
 })();
+
+/* Menu navigasi responsif */
+(function(){
+  var btn=document.getElementById("menu-btn"),nav=document.getElementById("nav-menu");
+  if(!btn||!nav)return;
+  function tutup(){nav.classList.remove("open");btn.setAttribute("aria-expanded","false")}
+  btn.addEventListener("click",function(e){
+    e.stopPropagation();
+    var buka=nav.classList.toggle("open");
+    btn.setAttribute("aria-expanded",buka?"true":"false");
+  });
+  nav.querySelectorAll("a").forEach(function(a){a.addEventListener("click",tutup)});
+  document.addEventListener("click",function(e){if(nav.classList.contains("open")&&!nav.contains(e.target)&&e.target!==btn)tutup()});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")tutup()});
+})();
