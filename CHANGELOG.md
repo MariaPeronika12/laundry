@@ -2,6 +2,12 @@
 
 Semua perubahan penting pada proyek Bilas Laundry dicatat di sini.
 
+## Versi 3.4 – Tampilan interaktif, goyang-goyang & busa sabun
+- Perbagus sistem desain tampilan, navbar kaca lengket (*sticky glass*), dan menu navigasi responsif
+- Tambah animasi goyang-goyang kenyal pada kartu, tombol, ikon, dan aksi interaktif
+- Tambah efek busa-busa sabun terbang berwarna *iridescent* yang bisa diklik/dipecahkan serta tombol jeda busa (`🫧`)
+- Perbarui cache Service Worker (`bilas-laundry-v3`)
+
 ## Versi 3.3 – PWA, SEO & Deploy Otomatis
 - Tambah **Progressive Web App** support: manifest, service worker, icons, installable
 - Tambah **Structured Data (JSON-LD)** LocalBusiness untuk SEO lokal

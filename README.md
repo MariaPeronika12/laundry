@@ -23,6 +23,8 @@ Website sederhana untuk usaha laundry: hitung biaya, keranjang pesanan, booking 
 
 **Kenyamanan**
 - Tombol WhatsApp melayang, tombol kembali ke atas, tombol bagikan situs, dan sapaan sesuai waktu
+- **Navbar kaca lengket** dengan menu responsif di HP dan tombol jeda efek busa (`🫧`)
+- **Animasi goyang-goyang & busa sabun terbang** interaktif yang otomatis berhenti jika perangkat meminta gerakan dikurangi
 - **Mode terang dan gelap** dengan tema pink, pilihan tersimpan di browser
 - Kalkulator mengingat pilihan terakhir pengunjung
 - Animasi muncul saat halaman digulir (mati otomatis jika perangkat meminta gerakan dikurangi)
@@ -93,4 +95,4 @@ Dibuat oleh [MariaPeronika12](https://github.com/MariaPeronika12) sebagai proyek
 
 ## Terakhir diperbarui
 
-9 Desember 2026
+13 Desember 2026
