@@ -2,6 +2,12 @@
 
 Semua perubahan penting pada proyek Bilas Laundry dicatat di sini.
 
+## Versi 3.5 – Halaman syarat, pilih cepat layanan & sinkronisasi tema admin
+- Tambah halaman [syarat.html](syarat.html) agar tautan Syarat & Ketentuan berfungsi penuh dan terindeks di `sitemap.xml`
+- Kartu layanan kini dapat diklik untuk langsung memilih layanan di kalkulator, termasuk opsi **Selimut / bedcover**
+- Tambah registrasi Service Worker otomatis untuk dukungan PWA offline
+- Tambah sinkronisasi tema terang/gelap di halaman `admin.html`
+
 ## Versi 3.4 – Tampilan interaktif, goyang-goyang & busa sabun
 - Perbagus sistem desain tampilan, navbar kaca lengket (*sticky glass*), dan menu navigasi responsif
 - Tambah animasi goyang-goyang kenyal pada kartu, tombol, ikon, dan aksi interaktif

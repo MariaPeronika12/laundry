@@ -117,6 +117,7 @@ body{background:radial-gradient(1100px 480px at 90% -10%,var(--wash),transparent
 section h2::after{content:"";display:block;width:56px;height:5px;border-radius:3px;background:var(--sun);margin-top:10px}
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .card{background:var(--surface);border:2px solid var(--line);border-radius:20px;padding:22px;transition:transform .3s var(--spring),border-color .2s,box-shadow .25s}
+.card[data-layanan-idx]{cursor:pointer}
 .card:hover{transform:translateY(-8px) rotate(-1.4deg);border-color:var(--teal);box-shadow:0 12px 0 var(--wash)}
 .card b{display:grid;place-items:center;width:56px;height:56px;border-radius:18px;background:var(--wash);font-size:28px;margin-bottom:12px;transition:transform .35s var(--spring)}
 .card:hover b{animation:goyang-ikon .75s var(--spring)}

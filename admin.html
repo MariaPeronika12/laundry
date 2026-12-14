@@ -40,7 +40,7 @@ body .btn:hover{background:var(--pink-deep);border-color:var(--pink-deep);color:
 </head>
 <body>
 <div class="wrap">
-  <header><a class="logo" href="./">Bilas Laundry · Admin</a><nav><a href="./">Ke situs</a></nav></header>
+  <header style="display:flex;justify-content:space-between;align-items:center;padding:18px 0"><a class="logo" href="./"><span class="logo-badge" aria-hidden="true">🫧</span><span>Bilas Laundry · Admin</span></a><nav style="display:flex;align-items:center;gap:12px"><a href="./">Ke situs</a><button id="tema" class="tema" type="button" title="Ganti tema terang atau gelap" aria-label="Ganti tema terang atau gelap" aria-pressed="false">🌙</button></nav></header>
   <p class="info">Data booking dan transaksi di halaman ini hanya tersimpan di browser perangkat ini, jadi belum tersambung antar-perangkat.</p>
 
   <section style="padding:28px 0 8px">
@@ -121,6 +121,14 @@ body .btn:hover{background:var(--pink-deep);border-color:var(--pink-deep);color:
     a.download="transaksi-bilas-laundry.csv";a.click();URL.revokeObjectURL(a.href);
   });
   render();
+})();
+(function(){
+  var k="bilas_tema",d=document.documentElement,b=document.getElementById("tema"),t;
+  function pasang(x){d.setAttribute("data-theme",x);if(b){b.textContent=x=="dark"?"\u2600\uFE0F":"\uD83C\uDF19";b.setAttribute("aria-pressed",x=="dark")}}
+  try{t=localStorage.getItem(k)}catch(e){}
+  if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
+  pasang(t);
+  if(b)b.addEventListener("click",function(){t=t=="dark"?"light":"dark";pasang(t);try{localStorage.setItem(k,t)}catch(e){}});
 })();
 </script>
 </body>

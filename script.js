@@ -502,4 +502,33 @@
 
   syncUI();
   mulai();
+
+  /* Pilih layanan cepat dari kartu ke kalkulator */
+  var selLayanan=document.getElementById("layanan"),calcBox=document.getElementById("hitung");
+  if(selLayanan&&calcBox){
+    function pilihKartu(k){
+      var idx=+k.getAttribute("data-layanan-idx");
+      if(isNaN(idx)||!selLayanan.options[idx])return;
+      selLayanan.selectedIndex=idx;
+      selLayanan.dispatchEvent(new Event("input"));
+      selLayanan.dispatchEvent(new Event("change"));
+      calcBox.scrollIntoView({behavior:"smooth",block:"center"});
+      goyangkan(calcBox);
+      var r=k.getBoundingClientRect();
+      semburBusa(r.left+r.width/2,r.top+r.height/2,6);
+    }
+    document.querySelectorAll(".card[data-layanan-idx]").forEach(function(k){
+      k.addEventListener("click",function(){pilihKartu(k)});
+      k.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pilihKartu(k)}});
+    });
+  }
+})();
+
+/* Registrasi Service Worker untuk dukungan PWA */
+(function(){
+  if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){
+    window.addEventListener("load",function(){
+      navigator.serviceWorker.register("./sw.js").catch(function(){});
+    });
+  }
 })();

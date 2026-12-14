@@ -15,7 +15,7 @@ Website sederhana untuk usaha laundry: hitung biaya, keranjang pesanan, booking 
 - **Lacak cucian**: status Dijemput, Dicuci, Disetrika, Diantar (simulasi demo)
 
 **Informasi**
-- **Daftar harga**, kartu layanan, galeri sebelum dan sesudah
+- **Daftar harga**, kartu layanan interaktif (klik kartu untuk langsung hitung di kalkulator), galeri sebelum dan sesudah
 - **Paket langganan** (Hemat, Plus, Keluarga) dengan **rekomendasi paket** berdasarkan kg per bulan
 - **Testimoni** dan **ulasan pelanggan** dengan rating bintang
 - **FAQ** berbentuk accordion dengan kolom pencarian (tekan `/` untuk langsung mencari)
@@ -95,4 +95,4 @@ Dibuat oleh [MariaPeronika12](https://github.com/MariaPeronika12) sebagai proyek
 
 ## Terakhir diperbarui
 
-13 Desember 2026
+14 Desember 2026
