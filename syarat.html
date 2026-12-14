@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Syarat &amp; Ketentuan – Bilas Laundry</title>
+<meta name="description" content="Syarat dan ketentuan layanan cuci kiloan, setrika, dan antar-jemput di Bilas Laundry.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.svg">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#D6336C">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .syarat-box{max-width:780px;background:var(--surface);border:2px solid var(--ink);border-radius:22px;padding:28px;box-shadow:8px 8px 0 var(--teal)}
+  .syarat-box h2{font-size:22px;margin:22px 0 8px}
+  .syarat-box h2:first-child{margin-top:0}
+  .syarat-box h2::after{display:none}
+  .syarat-box p,.syarat-box li{color:var(--muted)}
+  .syarat-box ul{margin:6px 0 0;padding-left:20px}
+  .syarat-box li{margin-bottom:6px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="logo" href="./"><span class="logo-badge" aria-hidden="true">🫧</span><span>Bilas Laundry</span></a>
+    <div class="nav-tools">
+      <button id="tema" class="tema" type="button" title="Ganti tema terang atau gelap" aria-label="Ganti tema terang atau gelap" aria-pressed="false">🌙</button>
+    </div>
+    <nav class="nav-links" aria-label="Navigasi syarat">
+      <a href="./">Beranda</a>
+      <a href="./#hitung">Hitung Biaya</a>
+      <a href="./#booking">Booking</a>
+      <a href="./#kontak">Kontak</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <div class="hero-badge"><span class="wash-spin" aria-hidden="true">🧺</span> Ketentuan Layanan</div>
+      <h1>Syarat &amp; Ketentuan</h1>
+      <p class="sub">Berlaku untuk seluruh layanan cuci kiloan, setrika, satuan, dan antar-jemput di Bilas Laundry.</p>
+
+      <div class="syarat-box">
+        <h2>1. Penimbangan &amp; Estimasi Harga</h2>
+        <ul>
+          <li>Kalkulator di situs memberikan perkiraan biaya berdasarkan berat atau jumlah yang Anda masukkan.</li>
+          <li>Berat akhir akan ditimbang ulang saat cucian dijemput atau diterima di toko.</li>
+          <li>Antar-jemput gratis berlaku untuk pesanan kiloan minimal 5 kg (atau total keranjang minimal Rp50.000) dalam radius 5 km.</li>
+        </ul>
+
+        <h2>2. Pengerjaan &amp; Pemisahan Cucian</h2>
+        <ul>
+          <li>Setiap pesanan dicuci terpisah dari pelanggan lain dan diberi penanda pesanan.</li>
+          <li>Pakaian dipisah berdasarkan kategori warna untuk meminimalkan risiko kelunturan.</li>
+          <li>Pelanggan dimohon memeriksa saku pakaian sebelum diserahkan dan menginformasikan bahan sensitif atau luntur pada catatan.</li>
+        </ul>
+
+        <h2>3. Pembatalan &amp; Perubahan Jadwal</h2>
+        <ul>
+          <li>Pembatalan pesanan dapat dilakukan tanpa biaya sebelum kurir melakukan penjemputan.</li>
+          <li>Hubungi kami melalui WhatsApp jika ingin mengubah jam penjemputan atau pengantaran.</li>
+        </ul>
+
+        <h2>4. Klaim &amp; Keluhan</h2>
+        <ul>
+          <li>Periksa kembali kelengkapan dan kondisi cucian saat diterima.</li>
+          <li>Klaim ketidaksesuaian jumlah atau kerusakan akibat kelalaian pengerjaan dapat disampaikan maksimal 1×24 jam setelah cucian diterima dengan menyertakan kode atau bukti pesanan.</li>
+        </ul>
+
+        <h2>5. Pembayaran</h2>
+        <ul>
+          <li>Pembayaran tersedia secara tunai, transfer bank, QRIS, maupun dompet digital saat cucian diantar atau diambil.</li>
+        </ul>
+
+        <a class="btn" href="./" style="display:inline-block;margin-top:24px">Kembali ke Beranda</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© <span id="tahun">2026</span> Bilas Laundry. Dibuat dengan ❤️ di Indonesia. <a href="./">Beranda</a></div></footer>
+
+<script>
+(function(){
+  var k="bilas_tema",d=document.documentElement,b=document.getElementById("tema"),t;
+  function pasang(x){d.setAttribute("data-theme",x);b.textContent=x=="dark"?"\u2600\uFE0F":"\uD83C\uDF19";b.setAttribute("aria-pressed",x=="dark")}
+  try{t=localStorage.getItem(k)}catch(e){}
+  if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
+  pasang(t);
+  b.addEventListener("click",function(){t=t=="dark"?"light":"dark";pasang(t);try{localStorage.setItem(k,t)}catch(e){}});
+  var th=document.getElementById("tahun");if(th)th.textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
