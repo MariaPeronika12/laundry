@@ -7,7 +7,7 @@ Website sederhana untuk usaha laundry: hitung biaya, keranjang pesanan, booking 
 ## Fitur untuk pelanggan
 
 **Pemesanan**
-- **Kalkulator biaya** berdasarkan layanan, jumlah (kg, pasang, atau m²), dan antar-jemput, dengan validasi input dan estimasi tanggal selesai
+- **Kalkulator biaya** berdasarkan layanan, jumlah (kg, pasang, pcs, atau m²) dengan tombol pilih cepat berat, dan antar-jemput, dengan validasi input dan estimasi tanggal selesai
 - **Keranjang pesanan** untuk menggabungkan beberapa layanan, dengan **kode promo** (`HEMAT10`, `HEMAT5K`)
 - **Pesan lewat WhatsApp** dengan detail pesanan terisi otomatis
 - **Booking jemput cucian** dengan tanggal besok terisi otomatis, serta nama dan nomor HP yang diingat browser
@@ -95,4 +95,4 @@ Dibuat oleh [MariaPeronika12](https://github.com/MariaPeronika12) sebagai proyek
 
 ## Terakhir diperbarui
 
-14 Desember 2026
+15 Desember 2026
