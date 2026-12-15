@@ -522,6 +522,34 @@
       k.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pilihKartu(k)}});
     });
   }
+
+  /* Tombol pil cepat berat/jumlah di kalkulator */
+  var qtyWrap=document.getElementById("berat-cepat"),beratIn=document.getElementById("berat");
+  if(qtyWrap&&beratIn&&selLayanan){
+    var chips=qtyWrap.querySelectorAll("[data-qty]");
+    function syncChips(){
+      var unit=selLayanan.options[selLayanan.selectedIndex].getAttribute("data-unit")||"kg";
+      var val=parseFloat(beratIn.value);
+      chips.forEach(function(c){
+        var q=+c.getAttribute("data-qty");
+        c.textContent=q+" "+unit+(unit==="kg"&&q===5?" (Gratis Ongkir)":"");
+        c.classList.toggle("aktif",val===q);
+      });
+    }
+    chips.forEach(function(c){
+      c.addEventListener("click",function(){
+        beratIn.value=c.getAttribute("data-qty");
+        beratIn.dispatchEvent(new Event("input"));
+        beratIn.dispatchEvent(new Event("change"));
+        goyangkan(calcBox);
+        syncChips();
+      });
+    });
+    beratIn.addEventListener("input",syncChips);
+    selLayanan.addEventListener("change",syncChips);
+    selLayanan.addEventListener("input",syncChips);
+    syncChips();
+  }
 })();
 
 /* Registrasi Service Worker untuk dukungan PWA */

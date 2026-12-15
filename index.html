@@ -11,9 +11,32 @@
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#D6336C">
 <meta name="color-scheme" content="light dark">
-<meta property="og:title" content="Bilas Laundry">
+<meta property="og:title" content="Bilas Laundry – Cuci Wangi, Antar Cepat">
 <meta property="og:description" content="Cuci, setrika, antar-jemput. Hitung biaya dan pesan lewat WhatsApp.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://mariaperonika12.github.io/laundry/">
+<meta property="og:image" content="https://mariaperonika12.github.io/laundry/og-image.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bilas Laundry – Cuci Wangi, Antar Cepat">
+<meta name="twitter:description" content="Cuci kiloan, setrika, dan antar-jemput. Hitung biaya dan pesan lewat WhatsApp.">
+<meta name="twitter:image" content="https://mariaperonika12.github.io/laundry/og-image.svg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "DryCleaningOrLaundry",
+  "name": "Bilas Laundry",
+  "description": "Cuci kiloan, setrika, selimut, sepatu, karpet, dan antar-jemput.",
+  "url": "https://mariaperonika12.github.io/laundry/",
+  "telephone": "+62-812-3456-7890",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Jl. Contoh Raya No. 12",
+    "addressLocality": "Jakarta",
+    "addressCountry": "ID"
+  },
+  "priceRange": "Rp5.000 - Rp35.000"
+}
+</script>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -71,6 +94,13 @@
       </select>
       <label for="berat" id="lblberat">Perkiraan berat (kg)</label>
       <input id="berat" type="number" min="1" max="50" step="0.5" value="4" inputmode="decimal">
+      <div class="berat-cepat" id="berat-cepat" aria-label="Pilih cepat jumlah cucian">
+        <button type="button" class="chip" data-qty="2">2 kg</button>
+        <button type="button" class="chip aktif" data-qty="4">4 kg</button>
+        <button type="button" class="chip" data-qty="5">5 kg (Gratis Ongkir)</button>
+        <button type="button" class="chip" data-qty="8">8 kg</button>
+        <button type="button" class="chip" data-qty="10">10 kg</button>
+      </div>
       <label class="check"><input id="antar" type="checkbox" checked> Antar-jemput ke rumah</label>
       <div class="total"><span>Perkiraan total</span><strong id="total">Rp0</strong></div>
       <p class="note" id="ongkir"></p>

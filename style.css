@@ -50,6 +50,9 @@ label{display:block;font-weight:600;margin:14px 0 6px}
 select,input[type=number]{width:100%;font:inherit;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);transition:border-color .2s,box-shadow .2s}
 select:focus,input[type=number]:focus,.booking input:focus,.booking textarea:focus,.booking select:focus,.cari input:focus,.promo input:focus,.cari-faq:focus,.saran input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 4px rgba(214,51,108,.14)}
 .check{display:flex;gap:10px;align-items:center;margin-top:14px;font-weight:600}
+.berat-cepat{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.berat-cepat .chip{margin:0;padding:5px 11px;font-size:13px}
+.berat-cepat .chip.aktif{background:var(--teal);color:var(--teal-ink);border-color:var(--teal)}
 .check input{width:20px;height:20px;accent-color:var(--teal)}
 .total{display:flex;justify-content:space-between;align-items:baseline;margin-top:20px;padding-top:16px;border-top:2px dashed var(--line)}
 .total strong{font:800 34px "Bricolage Grotesque",sans-serif;color:var(--teal)}
