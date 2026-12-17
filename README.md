@@ -7,7 +7,7 @@ Website sederhana untuk usaha laundry: hitung biaya, keranjang pesanan, booking 
 ## Fitur untuk pelanggan
 
 **Pemesanan**
-- **Kalkulator biaya** berdasarkan layanan, jumlah (kg, pasang, pcs, atau m²) dengan tombol pilih cepat berat, dan antar-jemput, dengan validasi input dan estimasi tanggal selesai
+- **Kalkulator biaya** berdasarkan layanan, jumlah (kg, pasang, atau m²), dan antar-jemput, dengan validasi input dan estimasi tanggal selesai
 - **Keranjang pesanan** untuk menggabungkan beberapa layanan, dengan **kode promo** (`HEMAT10`, `HEMAT5K`)
 - **Pesan lewat WhatsApp** dengan detail pesanan terisi otomatis
 - **Booking jemput cucian** dengan tanggal besok terisi otomatis, serta nama dan nomor HP yang diingat browser
@@ -15,7 +15,7 @@ Website sederhana untuk usaha laundry: hitung biaya, keranjang pesanan, booking 
 - **Lacak cucian**: status Dijemput, Dicuci, Disetrika, Diantar (simulasi demo)
 
 **Informasi**
-- **Daftar harga**, kartu layanan interaktif (klik kartu untuk langsung hitung di kalkulator), galeri sebelum dan sesudah
+- **Daftar harga**, enam kartu layanan (termasuk cuci sepatu dan karpet), galeri sebelum dan sesudah
 - **Paket langganan** (Hemat, Plus, Keluarga) dengan **rekomendasi paket** berdasarkan kg per bulan
 - **Testimoni** dan **ulasan pelanggan** dengan rating bintang
 - **FAQ** berbentuk accordion dengan kolom pencarian (tekan `/` untuk langsung mencari)
@@ -23,8 +23,6 @@ Website sederhana untuk usaha laundry: hitung biaya, keranjang pesanan, booking 
 
 **Kenyamanan**
 - Tombol WhatsApp melayang, tombol kembali ke atas, tombol bagikan situs, dan sapaan sesuai waktu
-- **Navbar kaca lengket** dengan menu responsif di HP dan tombol jeda efek busa (`🫧`)
-- **Animasi goyang-goyang & busa sabun terbang** interaktif yang otomatis berhenti jika perangkat meminta gerakan dikurangi
 - **Mode terang dan gelap** dengan tema pink, pilihan tersimpan di browser
 - Kalkulator mengingat pilihan terakhir pengunjung
 - Animasi muncul saat halaman digulir (mati otomatis jika perangkat meminta gerakan dikurangi)
@@ -69,6 +67,7 @@ HTML, CSS, dan JavaScript. Data pesanan, keranjang, booking, ulasan, transaksi, 
 - `robots.txt`: pengaturan penelusuran mesin pencari
 - `CHANGELOG.md`: riwayat perubahan
 - `.gitignore`: daftar file yang tidak diunggah ke Git
+- `.editorconfig`: pengaturan gaya penulisan kode di editor
 - `LICENSE`: lisensi MIT
 
 ## Mengubah data usaha
@@ -95,4 +94,4 @@ Dibuat oleh [MariaPeronika12](https://github.com/MariaPeronika12) sebagai proyek
 
 ## Terakhir diperbarui
 
-15 Desember 2026
+16 Desember 2026
