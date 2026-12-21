@@ -6,12 +6,37 @@
 <title>Bilas Laundry – Cuci Wangi, Antar Cepat</title>
 <meta name="description" content="Bilas Laundry: cuci kiloan, setrika, dan antar-jemput. Hitung biaya dan pesan lewat WhatsApp.">
 <meta name="author" content="MariaPeronika12">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧺</text></svg>">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.svg">
+<link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#D6336C">
 <meta name="color-scheme" content="light dark">
-<meta property="og:title" content="Bilas Laundry">
+<meta property="og:title" content="Bilas Laundry – Cuci Wangi, Antar Cepat">
 <meta property="og:description" content="Cuci, setrika, antar-jemput. Hitung biaya dan pesan lewat WhatsApp.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://mariaperonika12.github.io/laundry/">
+<meta property="og:image" content="https://mariaperonika12.github.io/laundry/og-image.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bilas Laundry – Cuci Wangi, Antar Cepat">
+<meta name="twitter:description" content="Cuci kiloan, setrika, dan antar-jemput. Hitung biaya dan pesan lewat WhatsApp.">
+<meta name="twitter:image" content="https://mariaperonika12.github.io/laundry/og-image.svg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "DryCleaningOrLaundry",
+  "name": "Bilas Laundry",
+  "description": "Cuci kiloan, setrika, selimut, sepatu, karpet, dan antar-jemput.",
+  "url": "https://mariaperonika12.github.io/laundry/",
+  "telephone": "+62-812-3456-7890",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Jl. Contoh Raya No. 12",
+    "addressLocality": "Jakarta",
+    "addressCountry": "ID"
+  },
+  "priceRange": "Rp5.000 - Rp35.000"
+}
+</script>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -21,17 +46,39 @@
     Aktifkan JavaScript agar kalkulator, booking, dan pelacakan cucian berfungsi.
   </p>
 </noscript>
+<div class="soap-stage" id="soap-stage" aria-hidden="true"></div>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="logo" href="#"><span class="logo-badge" aria-hidden="true">🫧</span><span>Bilas Laundry</span></a>
+    <div class="nav-tools">
+      <button id="busa-btn" class="tema busa-toggle" type="button" title="Aktifkan atau jeda busa sabun terbang" aria-label="Aktifkan atau jeda busa sabun terbang" aria-pressed="true">🫧</button>
+      <button id="tema" class="tema" type="button" title="Ganti tema terang atau gelap" aria-label="Ganti tema terang atau gelap" aria-pressed="false">🌙</button>
+      <button id="menu-btn" class="menu-btn" type="button" title="Buka menu navigasi" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="nav-menu">☰</button>
+    </div>
+    <nav id="nav-menu" class="nav-links" aria-label="Navigasi utama">
+      <a href="#harga">Harga</a>
+      <a href="#cara">Cara kerja</a>
+      <a href="#keranjang">Keranjang</a>
+      <a href="#paket">Paket</a>
+      <a href="#booking">Booking</a>
+      <a href="#lacak">Lacak</a>
+      <a href="#faq">FAQ</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+  </div>
+</header>
 <div class="wrap">
-  <header>
-    <a class="logo" href="#">Bilas Laundry</a>
-    <nav><a href="#harga">Harga</a><a href="#cara">Cara kerja</a><a href="#keranjang">Keranjang</a><a href="#paket">Paket</a><a href="#booking">Booking</a><a href="#lacak">Lacak</a><a href="#faq">FAQ</a><a href="#kontak">Kontak</a><button id="tema" class="tema" type="button" title="Ganti tema terang atau gelap" aria-label="Ganti tema terang atau gelap" aria-pressed="false">🌙</button></nav>
-  </header>
-
   <div class="hero">
-    <div class="bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-    <div>
+    <div class="bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="hero-copy">
+      <div class="hero-badge"><span class="wash-spin" aria-hidden="true">🧺</span> Cuci Wangi · Anti Kusut · Antar Jemput</div>
       <h1>Baju bersih, wangi, <span>sampai di pintu rumah.</span></h1>
       <p>Kami jemput cucian Anda, cuci dengan deterjen lembut, lalu antar kembali tepat waktu dan rapi. Hitung biayanya dulu, pesan lewat WhatsApp.</p>
+      <div class="hero-pills" aria-label="Keunggulan layanan">
+        <span>🫧 Busa lembut &amp; higienis</span>
+        <span>⚡ Ekspres 6 jam</span>
+        <span>🚚 Gratis ongkir min. 5 kg</span>
+      </div>
     </div>
     <div class="calc" id="hitung">
       <h2>Hitung biaya cucian Anda</h2>
@@ -41,11 +88,19 @@
         <option value="9000" data-jam="48" selected>Cuci + setrika reguler (2 hari) – Rp9.000/kg</option>
         <option value="14000" data-jam="6">Cuci + setrika ekspres (6 jam) – Rp14.000/kg</option>
         <option value="5000" data-jam="48">Setrika saja (2 hari) – Rp5.000/kg</option>
+        <option value="25000" data-jam="72" data-unit="pcs">Selimut / bedcover (3 hari) – Rp25.000/pcs</option>
         <option value="35000" data-jam="72" data-unit="pasang">Cuci sepatu (3 hari) – Rp35.000/pasang</option>
         <option value="15000" data-jam="96" data-unit="m²">Karpet (4 hari) – Rp15.000/m²</option>
       </select>
       <label for="berat" id="lblberat">Perkiraan berat (kg)</label>
       <input id="berat" type="number" min="1" max="50" step="0.5" value="4" inputmode="decimal">
+      <div class="berat-cepat" id="berat-cepat" aria-label="Pilih cepat jumlah cucian">
+        <button type="button" class="chip" data-qty="2">2 kg</button>
+        <button type="button" class="chip aktif" data-qty="4">4 kg</button>
+        <button type="button" class="chip" data-qty="5">5 kg (Gratis Ongkir)</button>
+        <button type="button" class="chip" data-qty="8">8 kg</button>
+        <button type="button" class="chip" data-qty="10">10 kg</button>
+      </div>
       <label class="check"><input id="antar" type="checkbox" checked> Antar-jemput ke rumah</label>
       <div class="total"><span>Perkiraan total</span><strong id="total">Rp0</strong></div>
       <p class="note" id="ongkir"></p>
@@ -76,16 +131,16 @@
   </div>
 </div></section>
 
-<section id="layanan"><div class="wrap">
+<section id="daftar-layanan"><div class="wrap">
   <h2>Layanan kami</h2>
-  <p class="sub">Pilih yang sesuai kebutuhan Anda. Semua layanan bisa dijemput dan diantar.</p>
+  <p class="sub">Klik salah satu layanan untuk langsung menghitung biayanya. Semua layanan bisa dijemput dan diantar.</p>
   <div class="cards">
-    <article class="card"><b>🧺</b><h3>Cuci Kiloan</h3><p>Cuci bersih dan wangi, siap dalam 2 hari.</p><span>Rp7.000/kg</span></article>
-    <article class="card"><b>👔</b><h3>Cuci + Setrika</h3><p>Rapi dan terlipat, tinggal masuk lemari.</p><span>Rp9.000/kg</span></article>
-    <article class="card"><b>⚡</b><h3>Ekspres 6 Jam</h3><p>Butuh cepat? Pagi dijemput, sore sudah balik.</p><span>Rp14.000/kg</span></article>
-    <article class="card"><b>🛏️</b><h3>Selimut &amp; Bedcover</h3><p>Dicuci khusus agar tetap lembut dan tebal.</p><span>Rp25.000/pcs</span></article>
-    <article class="card"><b>👟</b><h3>Cuci Sepatu</h3><p>Sneakers bersih dan segar, siap dalam 3 hari.</p><span>Rp35.000/pasang</span></article>
-    <article class="card"><b>🧶</b><h3>Karpet</h3><p>Dicuci bersih sampai ke serat, siap dalam 4 hari.</p><span>Rp15.000/m²</span></article>
+    <article class="card" data-layanan-idx="0" role="button" tabindex="0" aria-label="Pilih Cuci Kiloan di kalkulator"><b>🧺</b><h3>Cuci Kiloan</h3><p>Cuci bersih dan wangi, siap dalam 2 hari.</p><span>Rp7.000/kg</span></article>
+    <article class="card" data-layanan-idx="1" role="button" tabindex="0" aria-label="Pilih Cuci + Setrika di kalkulator"><b>👔</b><h3>Cuci + Setrika</h3><p>Rapi dan terlipat, tinggal masuk lemari.</p><span>Rp9.000/kg</span></article>
+    <article class="card" data-layanan-idx="2" role="button" tabindex="0" aria-label="Pilih Ekspres 6 Jam di kalkulator"><b>⚡</b><h3>Ekspres 6 Jam</h3><p>Butuh cepat? Pagi dijemput, sore sudah balik.</p><span>Rp14.000/kg</span></article>
+    <article class="card" data-layanan-idx="4" role="button" tabindex="0" aria-label="Pilih Selimut & Bedcover di kalkulator"><b>🛏️</b><h3>Selimut &amp; Bedcover</h3><p>Dicuci khusus agar tetap lembut dan tebal.</p><span>Rp25.000/pcs</span></article>
+    <article class="card" data-layanan-idx="5" role="button" tabindex="0" aria-label="Pilih Cuci Sepatu di kalkulator"><b>👟</b><h3>Cuci Sepatu</h3><p>Sneakers bersih dan segar, siap dalam 3 hari.</p><span>Rp35.000/pasang</span></article>
+    <article class="card" data-layanan-idx="6" role="button" tabindex="0" aria-label="Pilih Karpet di kalkulator"><b>🧶</b><h3>Karpet</h3><p>Dicuci bersih sampai ke serat, siap dalam 4 hari.</p><span>Rp15.000/m²</span></article>
   </div>
 </div></section>
 
