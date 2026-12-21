@@ -118,7 +118,7 @@ body{background:radial-gradient(1100px 480px at 90% -10%,var(--wash),transparent
   100%{transform:translate3d(10px,-590px,0) scale(1.04,.96);opacity:0}
 }
 section h2::after{content:"";display:block;width:56px;height:5px;border-radius:3px;background:var(--sun);margin-top:10px}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .card{background:var(--surface);border:2px solid var(--line);border-radius:20px;padding:22px;transition:transform .3s var(--spring),border-color .2s,box-shadow .25s}
 .card[data-layanan-idx]{cursor:pointer}
 .card:hover{transform:translateY(-8px) rotate(-1.4deg);border-color:var(--teal);box-shadow:0 12px 0 var(--wash)}
