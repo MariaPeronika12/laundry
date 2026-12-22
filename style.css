@@ -32,7 +32,8 @@ a{color:inherit}
 .logo-badge{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--wash),var(--surface));border:2px solid var(--ink);box-shadow:3px 3px 0 var(--teal);font-size:20px}
 .nav-links{display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:flex-end}
 .nav-links a{margin-left:0;padding:7px 11px;border-radius:999px;text-decoration:none;color:var(--muted);font-weight:600;font-size:15px;transition:color .2s,background .2s,transform .2s var(--spring)}
-.nav-links a:hover{color:var(--ink);background:var(--wash)}
+.nav-links a:hover,.nav-links a.aktif{color:var(--ink);background:var(--wash)}
+.nav-links a.aktif{color:var(--teal)}
 .nav-tools{display:flex;align-items:center;gap:8px;order:3}
 .menu-btn{display:none;width:40px;height:40px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font-size:20px;line-height:1;cursor:pointer;place-items:center;transition:border-color .2s,transform .2s var(--spring)}
 .menu-btn:hover{border-color:var(--teal)}
@@ -221,10 +222,11 @@ button.btn{font:inherit;font-weight:600;cursor:pointer;width:100%}
 
 /* Keranjang dan paket langganan */
 .cart{max-width:720px;background:var(--surface);border:2px solid var(--ink);border-radius:20px;padding:22px;box-shadow:8px 8px 0 var(--teal)}
-.item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line);flex-wrap:wrap}
 .item small{display:block;color:var(--muted)}
-.item div:last-child{display:flex;align-items:center;gap:10px}
+.item div:last-child,.item-aksi{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .item .chip{margin:0}
+.item .qty-btn{width:32px;height:32px;padding:0;display:grid;place-items:center;font-weight:800}
 .promo{display:flex;gap:10px;margin-top:16px}
 .promo input{flex:1;font:inherit;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);text-transform:uppercase}
 .promo .btn{width:auto;margin:0}

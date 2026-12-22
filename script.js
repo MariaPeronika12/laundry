@@ -118,11 +118,13 @@
   if(!f)return;
   var KEY="bilas_booking",st=document.getElementById("bk-status"),tgl=document.getElementById("bk-tgl");
   var n=new Date();
-  tgl.min=n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0");
-  var besok=new Date(n.getTime()+86400000);
-  tgl.value=besok.getFullYear()+"-"+String(besok.getMonth()+1).padStart(2,"0")+"-"+String(besok.getDate()).padStart(2,"0");
+  var fmt=function(dt){return dt.getFullYear()+"-"+String(dt.getMonth()+1).padStart(2,"0")+"-"+String(dt.getDate()).padStart(2,"0")};
+  tgl.min=fmt(n);
+  var besokStr=fmt(new Date(n.getTime()+86400000));
+  tgl.value=besokStr;
   var v=function(i){return document.getElementById(i).value.trim()};
-  try{var kt=JSON.parse(localStorage.getItem("bilas_kontak"));if(kt){document.getElementById("bk-nama").value=kt.nama||"";document.getElementById("bk-hp").value=kt.hp||""}}catch(e){}
+  function isiKontak(){try{var kt=JSON.parse(localStorage.getItem("bilas_kontak"));if(kt){document.getElementById("bk-nama").value=kt.nama||"";document.getElementById("bk-hp").value=kt.hp||""}}catch(e){}}
+  isiKontak();
   f.addEventListener("submit",function(e){
     e.preventDefault();
     var d={nama:v("bk-nama"),hp:v("bk-hp"),alamat:v("bk-alamat"),tgl:v("bk-tgl"),jam:v("bk-jam"),catatan:v("bk-catatan")};
@@ -136,6 +138,8 @@
     st.textContent="Booking "+kode+" tersimpan. Membuka WhatsApp untuk konfirmasi.";
     window.open("https://wa.me/"+wa+"?text="+encodeURIComponent(teks),"_blank","noopener");
     f.reset();
+    tgl.value=besokStr;
+    isiKontak();
   });
 })();
 
@@ -187,7 +191,7 @@
     var tl=document.querySelector('nav a[href="#keranjang"]');
     if(tl)tl.textContent=st.items.length?"Keranjang ("+st.items.length+")":"Keranjang";
     $("cart-list").innerHTML=st.items.length?st.items.map(function(x,i){
-      return'<div class="item"><div><b>'+esc(x.nama)+'</b><small>'+esc(x.jumlah)+' '+esc(x.unit)+' × '+rp(x.harga)+'</small></div><div><strong>'+rp(x.sub)+'</strong><button type="button" class="chip" data-hapus="'+i+'" aria-label="Hapus '+esc(x.nama)+'">Hapus</button></div></div>';
+      return'<div class="item"><div><b>'+esc(x.nama)+'</b><small>'+esc(x.jumlah)+' '+esc(x.unit)+' × '+rp(x.harga)+'</small></div><div class="item-aksi"><button type="button" class="chip qty-btn" data-kurang="'+i+'" aria-label="Kurangi '+esc(x.nama)+'">−</button><button type="button" class="chip qty-btn" data-tambah="'+i+'" aria-label="Tambah '+esc(x.nama)+'">+</button><strong>'+rp(x.sub)+'</strong><button type="button" class="chip" data-hapus="'+i+'" aria-label="Hapus '+esc(x.nama)+'">Hapus</button></div></div>';
     }).join(""):'<p class="kosong">Keranjang masih kosong. Pilih layanan di kalkulator lalu klik "Tambah ke keranjang".</p>';
     $("c-sub").textContent=rp(r.sub);$("c-disk").textContent=r.disk?"-"+rp(r.disk):"Rp0";
     $("c-ongkir").textContent=r.ongkir?rp(r.ongkir):(st.items.length?"Gratis":"Rp0");$("c-total").textContent=rp(r.total);
@@ -197,20 +201,34 @@
   $("tambah").addEventListener("click",function(){
     var s=$("layanan"),o=s.options[s.selectedIndex],jml=Math.min(50,Math.max(0,parseFloat($("berat").value)||0));
     if(jml<=0){pesan("Masukkan jumlah lebih dari 0 di kalkulator.");return}
-    var harga=+s.value,nama=o.text.split(" – ")[0],unit=o.getAttribute("data-unit")||"kg";
+    var harga=+s.value,nama=o.text.split(" – ")[0],unit=o.getAttribute("data-unit")||"kg",info="Ditambahkan ke keranjang.";
     var ada=st.items.filter(function(x){return x.nama==nama&&x.unit==unit})[0];
-    if(ada){ada.jumlah=Math.min(50,ada.jumlah+jml);ada.sub=ada.harga*ada.jumlah}
-    else{
+    if(ada){
+      ada.jumlah=Math.min(50,Math.round((ada.jumlah+jml)*10)/10);
+      ada.sub=ada.harga*ada.jumlah;
+      info="Jumlah "+nama+" diperbarui menjadi "+ada.jumlah+" "+unit+".";
+    }else{
       if(st.items.length>=10){pesan("Maksimal 10 layanan per keranjang.");return}
       st.items.push({nama:nama,jumlah:jml,unit:unit,harga:harga,sub:harga*jml});
     }
-    simpan();render();pesan("Ditambahkan ke keranjang.");
+    simpan();render();pesan(info);
     $("keranjang").scrollIntoView({behavior:"smooth"});
   });
   $("cart-list").addEventListener("click",function(e){
-    var i=e.target.getAttribute&&e.target.getAttribute("data-hapus");
-    if(i!==null&&i!==undefined&&i!==false){st.items.splice(+i,1);simpan();render()}
+    var btn=e.target.closest?e.target.closest("button"):e.target;
+    if(!btn||!btn.getAttribute)return;
+    var h=btn.getAttribute("data-hapus"),k=btn.getAttribute("data-kurang"),t=btn.getAttribute("data-tambah");
+    if(h!==null){var rm=st.items.splice(+h,1)[0];simpan();render();if(rm)pesan(rm.nama+" dihapus dari keranjang.");return}
+    if(k!==null||t!==null){
+      var idx=+(k!==null?k:t),it=st.items[idx];if(!it)return;
+      var step=it.unit==="kg"?0.5:1;
+      it.jumlah=Math.round((it.jumlah+(t!==null?step:-step))*10)/10;
+      if(it.jumlah<=0){st.items.splice(idx,1);pesan(it.nama+" dihapus dari keranjang.")}
+      else{it.jumlah=Math.min(50,it.jumlah);it.sub=it.harga*it.jumlah;pesan(it.nama+" diubah menjadi "+it.jumlah+" "+it.unit+".")}
+      simpan();render();
+    }
   });
+  $("promo").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();$("pakai").click()}});
   $("pakai").addEventListener("click",function(){
     var k=$("promo").value.trim().toUpperCase();
     if(!k){st.promo="";simpan();render();pesan("Kode promo dihapus.");return}
@@ -441,12 +459,17 @@
 
   function mulai(){
     if(timer)clearInterval(timer);
-    if(!aktif||reduced)return;
+    if(!aktif||reduced||document.hidden)return;
     for(var i=0;i<7;i++){
       (function(idx){setTimeout(function(){buatBusa(6+idx*13+Math.random()*5)},idx*220)})(i);
     }
     timer=setInterval(function(){buatBusa()},950);
   }
+
+  document.addEventListener("visibilitychange",function(){
+    if(document.hidden){if(timer){clearInterval(timer);timer=null}}
+    else if(aktif&&!reduced){mulai()}
+  });
 
   if(btn){
     btn.addEventListener("click",function(){
@@ -555,6 +578,25 @@
     selLayanan.addEventListener("input",syncChips);
     syncChips();
   }
+})();
+
+/* Penanda tautan navigasi aktif saat halaman digulir */
+(function(){
+  if(!("IntersectionObserver" in window))return;
+  var links=document.querySelectorAll('#nav-menu a[href^="#"]');
+  if(!links.length)return;
+  var map={};
+  links.forEach(function(a){map[a.getAttribute("href").slice(1)]=a});
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting)return;
+      var id=e.target.id;
+      if(!map[id])return;
+      links.forEach(function(a){a.classList.remove("aktif")});
+      map[id].classList.add("aktif");
+    });
+  },{rootMargin:"-35% 0px -55% 0px"});
+  Object.keys(map).forEach(function(id){var s=document.getElementById(id);if(s)io.observe(s)});
 })();
 
 /* Registrasi Service Worker untuk dukungan PWA */
