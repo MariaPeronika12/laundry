@@ -38,9 +38,41 @@ Buka `admin.html` untuk:
 - Mencatat transaksi (metode Tunai, Transfer, atau QRIS) dan mengubah status lunas
 - Mengunduh riwayat transaksi sebagai file CSV
 
-## Teknologi
+## Teknologi yang digunakan
 
-HTML, CSS, dan JavaScript. Data pesanan, keranjang, booking, ulasan, transaksi, dan tema disimpan dengan `localStorage`.
+**Bahasa dan dasar web**
+
+| Teknologi | Dipakai untuk |
+|---|---|
+| HTML5 | Struktur semua halaman: elemen semantik (`header`, `section`, `main`, `footer`), formulir, `details` untuk FAQ, dan `iframe` untuk peta |
+| CSS3 | Tampilan responsif: variabel CSS (`:root`) untuk tema pink, Grid dan Flexbox, media query, animasi (`@keyframes`), `clip-path`, dan `prefers-color-scheme` untuk mode gelap |
+| JavaScript (vanilla) | Semua logika tanpa framework dan tanpa library: kalkulator, keranjang, booking, lacak status, ulasan, dan admin |
+
+**Fitur browser (Web API) yang dipakai**
+
+| API | Dipakai untuk |
+|---|---|
+| `localStorage` | Menyimpan pesanan, keranjang, booking, ulasan, transaksi, dan pilihan tema |
+| `IntersectionObserver` | Animasi muncul saat halaman digulir |
+| Clipboard API | Tombol salin kode pesanan dan tautan situs |
+| Web Share API | Tombol bagikan situs di HP |
+| Page Visibility API | Judul tab berubah saat ditinggal |
+| `Blob` dan `URL.createObjectURL` | Unduh riwayat transaksi sebagai file CSV |
+| `Intl` / `toLocaleString("id-ID")` | Format rupiah dan tanggal berbahasa Indonesia |
+
+**Layanan dan alat pihak ketiga**
+
+| Layanan | Dipakai untuk |
+|---|---|
+| Google Fonts | Huruf Bricolage Grotesque dan Figtree |
+| Google Maps (embed) | Peta lokasi di bagian kontak |
+| WhatsApp (`wa.me`) | Pesan pesanan, booking, dan paket dengan teks terisi otomatis |
+| Bootstrap 5 (CDN) | Hanya untuk halaman contoh `bootstrap.html` |
+| Git dan GitHub | Pengelolaan versi dan penyimpanan kode |
+| GitHub Pages | Hosting situs statis |
+| Visual Studio Code | Editor kode (pengaturan gaya di `.editorconfig`) |
+
+Proyek ini tidak memakai backend, database, maupun *build tool*. Semua data tersimpan di browser pengunjung.
 
 ## Cara menjalankan
 
@@ -69,6 +101,7 @@ HTML, CSS, dan JavaScript. Data pesanan, keranjang, booking, ulasan, transaksi, 
 - `.gitignore`: daftar file yang tidak diunggah ke Git
 - `.editorconfig`: pengaturan gaya penulisan kode di editor
 - `LICENSE`: lisensi MIT
+- `manifest.json`, `sw.js`, `sitemap.xml`, `og-image.svg`: file pendukung (PWA, peta situs, dan gambar pratinjau tautan)
 
 ## Mengubah data usaha
 
@@ -94,4 +127,4 @@ Dibuat oleh [MariaPeronika12](https://github.com/MariaPeronika12) sebagai proyek
 
 ## Terakhir diperbarui
 
-16 Desember 2026
+Desember 2026
