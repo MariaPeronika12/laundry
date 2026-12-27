@@ -118,13 +118,11 @@
   if(!f)return;
   var KEY="bilas_booking",st=document.getElementById("bk-status"),tgl=document.getElementById("bk-tgl");
   var n=new Date();
-  var fmt=function(dt){return dt.getFullYear()+"-"+String(dt.getMonth()+1).padStart(2,"0")+"-"+String(dt.getDate()).padStart(2,"0")};
-  tgl.min=fmt(n);
-  var besokStr=fmt(new Date(n.getTime()+86400000));
-  tgl.value=besokStr;
+  tgl.min=n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0");
+  var besok=new Date(n.getTime()+86400000);
+  tgl.value=besok.getFullYear()+"-"+String(besok.getMonth()+1).padStart(2,"0")+"-"+String(besok.getDate()).padStart(2,"0");
   var v=function(i){return document.getElementById(i).value.trim()};
-  function isiKontak(){try{var kt=JSON.parse(localStorage.getItem("bilas_kontak"));if(kt){document.getElementById("bk-nama").value=kt.nama||"";document.getElementById("bk-hp").value=kt.hp||""}}catch(e){}}
-  isiKontak();
+  try{var kt=JSON.parse(localStorage.getItem("bilas_kontak"));if(kt){document.getElementById("bk-nama").value=kt.nama||"";document.getElementById("bk-hp").value=kt.hp||""}}catch(e){}
   f.addEventListener("submit",function(e){
     e.preventDefault();
     var d={nama:v("bk-nama"),hp:v("bk-hp"),alamat:v("bk-alamat"),tgl:v("bk-tgl"),jam:v("bk-jam"),catatan:v("bk-catatan")};
@@ -138,8 +136,6 @@
     st.textContent="Booking "+kode+" tersimpan. Membuka WhatsApp untuk konfirmasi.";
     window.open("https://wa.me/"+wa+"?text="+encodeURIComponent(teks),"_blank","noopener");
     f.reset();
-    tgl.value=besokStr;
-    isiKontak();
   });
 })();
 
@@ -191,7 +187,7 @@
     var tl=document.querySelector('nav a[href="#keranjang"]');
     if(tl)tl.textContent=st.items.length?"Keranjang ("+st.items.length+")":"Keranjang";
     $("cart-list").innerHTML=st.items.length?st.items.map(function(x,i){
-      return'<div class="item"><div><b>'+esc(x.nama)+'</b><small>'+esc(x.jumlah)+' '+esc(x.unit)+' × '+rp(x.harga)+'</small></div><div class="item-aksi"><button type="button" class="chip qty-btn" data-kurang="'+i+'" aria-label="Kurangi '+esc(x.nama)+'">−</button><button type="button" class="chip qty-btn" data-tambah="'+i+'" aria-label="Tambah '+esc(x.nama)+'">+</button><strong>'+rp(x.sub)+'</strong><button type="button" class="chip" data-hapus="'+i+'" aria-label="Hapus '+esc(x.nama)+'">Hapus</button></div></div>';
+      return'<div class="item"><div><b>'+esc(x.nama)+'</b><small>'+esc(x.jumlah)+' '+esc(x.unit)+' × '+rp(x.harga)+'</small></div><div><strong>'+rp(x.sub)+'</strong><button type="button" class="chip" data-hapus="'+i+'" aria-label="Hapus '+esc(x.nama)+'">Hapus</button></div></div>';
     }).join(""):'<p class="kosong">Keranjang masih kosong. Pilih layanan di kalkulator lalu klik "Tambah ke keranjang".</p>';
     $("c-sub").textContent=rp(r.sub);$("c-disk").textContent=r.disk?"-"+rp(r.disk):"Rp0";
     $("c-ongkir").textContent=r.ongkir?rp(r.ongkir):(st.items.length?"Gratis":"Rp0");$("c-total").textContent=rp(r.total);
@@ -201,34 +197,20 @@
   $("tambah").addEventListener("click",function(){
     var s=$("layanan"),o=s.options[s.selectedIndex],jml=Math.min(50,Math.max(0,parseFloat($("berat").value)||0));
     if(jml<=0){pesan("Masukkan jumlah lebih dari 0 di kalkulator.");return}
-    var harga=+s.value,nama=o.text.split(" – ")[0],unit=o.getAttribute("data-unit")||"kg",info="Ditambahkan ke keranjang.";
+    var harga=+s.value,nama=o.text.split(" – ")[0],unit=o.getAttribute("data-unit")||"kg";
     var ada=st.items.filter(function(x){return x.nama==nama&&x.unit==unit})[0];
-    if(ada){
-      ada.jumlah=Math.min(50,Math.round((ada.jumlah+jml)*10)/10);
-      ada.sub=ada.harga*ada.jumlah;
-      info="Jumlah "+nama+" diperbarui menjadi "+ada.jumlah+" "+unit+".";
-    }else{
+    if(ada){ada.jumlah=Math.min(50,ada.jumlah+jml);ada.sub=ada.harga*ada.jumlah}
+    else{
       if(st.items.length>=10){pesan("Maksimal 10 layanan per keranjang.");return}
       st.items.push({nama:nama,jumlah:jml,unit:unit,harga:harga,sub:harga*jml});
     }
-    simpan();render();pesan(info);
+    simpan();render();pesan("Ditambahkan ke keranjang.");
     $("keranjang").scrollIntoView({behavior:"smooth"});
   });
   $("cart-list").addEventListener("click",function(e){
-    var btn=e.target.closest?e.target.closest("button"):e.target;
-    if(!btn||!btn.getAttribute)return;
-    var h=btn.getAttribute("data-hapus"),k=btn.getAttribute("data-kurang"),t=btn.getAttribute("data-tambah");
-    if(h!==null){var rm=st.items.splice(+h,1)[0];simpan();render();if(rm)pesan(rm.nama+" dihapus dari keranjang.");return}
-    if(k!==null||t!==null){
-      var idx=+(k!==null?k:t),it=st.items[idx];if(!it)return;
-      var step=it.unit==="kg"?0.5:1;
-      it.jumlah=Math.round((it.jumlah+(t!==null?step:-step))*10)/10;
-      if(it.jumlah<=0){st.items.splice(idx,1);pesan(it.nama+" dihapus dari keranjang.")}
-      else{it.jumlah=Math.min(50,it.jumlah);it.sub=it.harga*it.jumlah;pesan(it.nama+" diubah menjadi "+it.jumlah+" "+it.unit+".")}
-      simpan();render();
-    }
+    var i=e.target.getAttribute&&e.target.getAttribute("data-hapus");
+    if(i!==null&&i!==undefined&&i!==false){st.items.splice(+i,1);simpan();render()}
   });
-  $("promo").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();$("pakai").click()}});
   $("pakai").addEventListener("click",function(){
     var k=$("promo").value.trim().toUpperCase();
     if(!k){st.promo="";simpan();render();pesan("Kode promo dihapus.");return}
@@ -358,252 +340,14 @@
   if(t)t.textContent=new Date().getFullYear();
 })();
 
-/* Menu navigasi responsif */
+/* Klik pita promo untuk memakai kode HEMAT10 */
 (function(){
-  var btn=document.getElementById("menu-btn"),nav=document.getElementById("nav-menu");
-  if(!btn||!nav)return;
-  function tutup(){nav.classList.remove("open");btn.setAttribute("aria-expanded","false")}
-  btn.addEventListener("click",function(e){
-    e.stopPropagation();
-    var buka=nav.classList.toggle("open");
-    btn.setAttribute("aria-expanded",buka?"true":"false");
+  var bar=document.querySelector(".promo-bar"),p=document.getElementById("promo"),b=document.getElementById("pakai");
+  if(!bar||!p||!b)return;
+  bar.style.cursor="pointer";
+  bar.title="Klik untuk memakai kode di keranjang";
+  bar.addEventListener("click",function(){
+    p.value="HEMAT10";b.click();
+    document.getElementById("keranjang").scrollIntoView({behavior:"smooth"});
   });
-  nav.querySelectorAll("a").forEach(function(a){a.addEventListener("click",tutup)});
-  document.addEventListener("click",function(e){if(nav.classList.contains("open")&&!nav.contains(e.target)&&e.target!==btn)tutup()});
-  document.addEventListener("keydown",function(e){if(e.key==="Escape")tutup()});
-})();
-
-/* Efek busa-busa sabun terbang dan animasi goyang-goyang */
-(function(){
-  var stage=document.getElementById("soap-stage"),btn=document.getElementById("busa-btn");
-  if(!stage)return;
-  var KEY="bilas_busa",reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var aktif=!reduced;
-  try{var saved=localStorage.getItem(KEY);if(saved==="0")aktif=false}catch(e){}
-  var TINT=["rgba(214,51,108,.22)","rgba(103,232,249,.28)","rgba(255,201,60,.22)","rgba(244,114,182,.26)"];
-  var MAX_BUSA=16,timer=null,lastTrail=0;
-
-  function syncUI(){
-    document.documentElement.classList.toggle("no-busa",!aktif);
-    if(btn){
-      btn.setAttribute("aria-pressed",aktif?"true":"false");
-      btn.title=aktif?"Jeda busa sabun terbang":"Aktifkan busa sabun terbang";
-    }
-  }
-
-  function goyangkan(el){
-    if(!el||reduced)return;
-    el.classList.remove("goyang");
-    void el.offsetWidth;
-    el.classList.add("goyang");
-  }
-
-  function buatBusa(xVw){
-    if(!aktif||reduced||document.hidden||stage.childElementCount>=MAX_BUSA)return;
-    var b=document.createElement("span");
-    b.className="soap-bubble";
-    var sz=18+Math.random()*42;
-    var dur=7.5+Math.random()*6;
-    var sway=(Math.random()>.5?1:-1)*(16+Math.random()*34);
-    var dx=(Math.random()-.5)*70;
-    b.style.setProperty("--sx",(xVw!=null?xVw:(4+Math.random()*92)).toFixed(1)+"vw");
-    b.style.setProperty("--sz",sz.toFixed(0)+"px");
-    b.style.setProperty("--dur",dur.toFixed(2)+"s");
-    b.style.setProperty("--sway",sway.toFixed(0)+"px");
-    b.style.setProperty("--dx",dx.toFixed(0)+"px");
-    b.style.setProperty("--tint",TINT[Math.floor(Math.random()*TINT.length)]);
-    stage.appendChild(b);
-    var dead=false;
-    function hapus(){if(!dead){dead=true;if(b.parentNode)b.parentNode.removeChild(b)}}
-    b.addEventListener("animationend",hapus);
-    setTimeout(hapus,dur*1000+300);
-  }
-
-  function semburBusa(x,y,jumlah){
-    if(!aktif||reduced)return;
-    for(var i=0;i<(jumlah||4);i++){
-      var p=document.createElement("span");
-      p.className="soap-puff";
-      var sz=10+Math.random()*16;
-      var px=(Math.random()-.5)*64;
-      var py=-26-Math.random()*54;
-      p.style.left=x+"px";
-      p.style.top=y+"px";
-      p.style.setProperty("--sz",sz.toFixed(0)+"px");
-      p.style.setProperty("--px",px.toFixed(0)+"px");
-      p.style.setProperty("--py",py.toFixed(0)+"px");
-      stage.appendChild(p);
-      (function(el){setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el)},980)})(p);
-    }
-  }
-
-  function pecahkanDi(x,y){
-    if(!aktif||reduced)return false;
-    var list=stage.querySelectorAll(".soap-bubble");
-    for(var i=list.length-1;i>=0;i--){
-      var r=list[i].getBoundingClientRect();
-      if(x>=r.left-8&&x<=r.right+8&&y>=r.top-8&&y<=r.bottom+8){
-        if(list[i].parentNode)list[i].parentNode.removeChild(list[i]);
-        var pop=document.createElement("span");
-        pop.className="soap-pop";
-        pop.style.left=(r.left+r.width/2)+"px";
-        pop.style.top=(r.top+r.height/2)+"px";
-        stage.appendChild(pop);
-        setTimeout(function(){if(pop.parentNode)pop.parentNode.removeChild(pop)},450);
-        semburBusa(r.left+r.width/2,r.top+r.height/2,5);
-        return true;
-      }
-    }
-    return false;
-  }
-
-  function mulai(){
-    if(timer)clearInterval(timer);
-    if(!aktif||reduced||document.hidden)return;
-    for(var i=0;i<7;i++){
-      (function(idx){setTimeout(function(){buatBusa(6+idx*13+Math.random()*5)},idx*220)})(i);
-    }
-    timer=setInterval(function(){buatBusa()},950);
-  }
-
-  document.addEventListener("visibilitychange",function(){
-    if(document.hidden){if(timer){clearInterval(timer);timer=null}}
-    else if(aktif&&!reduced){mulai()}
-  });
-
-  if(btn){
-    btn.addEventListener("click",function(){
-      aktif=!aktif;
-      try{localStorage.setItem(KEY,aktif?"1":"0")}catch(e){}
-      syncUI();
-      goyangkan(btn);
-      if(aktif){
-        mulai();
-        var r=btn.getBoundingClientRect();
-        semburBusa(r.left+r.width/2,r.top+r.height/2,6);
-      }else{
-        if(timer)clearInterval(timer);
-        stage.innerHTML="";
-      }
-    });
-  }
-
-  document.addEventListener("click",function(e){
-    if(!aktif||reduced)return;
-    var x=e.clientX,y=e.clientY;
-    if(x===0&&y===0)return;
-    var popped=pecahkanDi(x,y);
-    var target=e.target&&e.target.closest?e.target.closest(".btn,.card,.pk,.chip,.tema,.menu-btn,ol li,.testi figure,.hero-pills span"):null;
-    if(target){
-      goyangkan(target);
-      if(!popped)semburBusa(x,y,4);
-    }
-  });
-
-  document.addEventListener("pointermove",function(e){
-    if(!aktif||reduced||e.pointerType==="touch")return;
-    var now=Date.now();
-    if(now-lastTrail<240)return;
-    lastTrail=now;
-    if(stage.childElementCount<MAX_BUSA+4)semburBusa(e.clientX,e.clientY,1);
-  },{passive:true});
-
-  ["tambah","simpan","pakai"].forEach(function(id){
-    var el=document.getElementById(id);
-    if(!el)return;
-    el.addEventListener("click",function(){
-      goyangkan(el.closest(".calc,.cart"));
-      var r=el.getBoundingClientRect();
-      semburBusa(r.left+r.width/2,r.top,6);
-    });
-  });
-
-  ["formbooking","fulasan"].forEach(function(id){
-    var f=document.getElementById(id);
-    if(!f)return;
-    f.addEventListener("submit",function(){
-      goyangkan(f);
-      var r=f.getBoundingClientRect();
-      semburBusa(r.left+r.width/2,Math.max(80,r.top+40),7);
-    });
-  });
-
-  syncUI();
-  mulai();
-
-  /* Pilih layanan cepat dari kartu ke kalkulator */
-  var selLayanan=document.getElementById("layanan"),calcBox=document.getElementById("hitung");
-  if(selLayanan&&calcBox){
-    function pilihKartu(k){
-      var idx=+k.getAttribute("data-layanan-idx");
-      if(isNaN(idx)||!selLayanan.options[idx])return;
-      selLayanan.selectedIndex=idx;
-      selLayanan.dispatchEvent(new Event("input"));
-      selLayanan.dispatchEvent(new Event("change"));
-      calcBox.scrollIntoView({behavior:"smooth",block:"center"});
-      goyangkan(calcBox);
-      var r=k.getBoundingClientRect();
-      semburBusa(r.left+r.width/2,r.top+r.height/2,6);
-    }
-    document.querySelectorAll(".card[data-layanan-idx]").forEach(function(k){
-      k.addEventListener("click",function(){pilihKartu(k)});
-      k.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pilihKartu(k)}});
-    });
-  }
-
-  /* Tombol pil cepat berat/jumlah di kalkulator */
-  var qtyWrap=document.getElementById("berat-cepat"),beratIn=document.getElementById("berat");
-  if(qtyWrap&&beratIn&&selLayanan){
-    var chips=qtyWrap.querySelectorAll("[data-qty]");
-    function syncChips(){
-      var unit=selLayanan.options[selLayanan.selectedIndex].getAttribute("data-unit")||"kg";
-      var val=parseFloat(beratIn.value);
-      chips.forEach(function(c){
-        var q=+c.getAttribute("data-qty");
-        c.textContent=q+" "+unit+(unit==="kg"&&q===5?" (Gratis Ongkir)":"");
-        c.classList.toggle("aktif",val===q);
-      });
-    }
-    chips.forEach(function(c){
-      c.addEventListener("click",function(){
-        beratIn.value=c.getAttribute("data-qty");
-        beratIn.dispatchEvent(new Event("input"));
-        beratIn.dispatchEvent(new Event("change"));
-        goyangkan(calcBox);
-        syncChips();
-      });
-    });
-    beratIn.addEventListener("input",syncChips);
-    selLayanan.addEventListener("change",syncChips);
-    selLayanan.addEventListener("input",syncChips);
-    syncChips();
-  }
-})();
-
-/* Penanda tautan navigasi aktif saat halaman digulir */
-(function(){
-  if(!("IntersectionObserver" in window))return;
-  var links=document.querySelectorAll('#nav-menu a[href^="#"]');
-  if(!links.length)return;
-  var map={};
-  links.forEach(function(a){map[a.getAttribute("href").slice(1)]=a});
-  var io=new IntersectionObserver(function(es){
-    es.forEach(function(e){
-      if(!e.isIntersecting)return;
-      var id=e.target.id;
-      if(!map[id])return;
-      links.forEach(function(a){a.classList.remove("aktif")});
-      map[id].classList.add("aktif");
-    });
-  },{rootMargin:"-35% 0px -55% 0px"});
-  Object.keys(map).forEach(function(id){var s=document.getElementById(id);if(s)io.observe(s)});
-})();
-
-/* Registrasi Service Worker untuk dukungan PWA */
-(function(){
-  if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){
-    window.addEventListener("load",function(){
-      navigator.serviceWorker.register("./sw.js").catch(function(){});
-    });
-  }
 })();
