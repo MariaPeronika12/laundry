@@ -1,12 +1,13 @@
 // Bilas Laundry Service Worker
-// Version: 3.3.0 - Update this when changing cached assets
+// Version: 4.0.0 - Update this when changing cached assets
 
-const CACHE_NAME = 'bilas-laundry-v6';
+const CACHE_NAME = 'bilas-laundry-v7';
 const STATIC_ASSETS = [
   './',
   './index.html',
   './syarat.html',
   './admin.html',
+  './bootstrap.html',
   './404.html',
   './style.css',
   './script.js',

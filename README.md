@@ -23,7 +23,8 @@ Website sederhana untuk usaha laundry: hitung biaya, keranjang pesanan, booking 
 
 **Kenyamanan**
 - Tombol WhatsApp melayang, tombol kembali ke atas, tombol bagikan situs, dan sapaan sesuai waktu
-- **Mode terang dan gelap** dengan tema pink, pilihan tersimpan di browser
+- **Mode terang dan gelap** dengan tema **gradiasi hijau & pink**, pilihan tersimpan di browser
+- **Navbar kaca lengket**, menu responsif di HP, tombol jeda efek busa (`🫧`), animasi goyang-goyang & busa sabun terbang interaktif
 - Kalkulator mengingat pilihan terakhir pengunjung
 - Animasi muncul saat halaman digulir (mati otomatis jika perangkat meminta gerakan dikurangi)
 - Judul tab berubah saat ditinggal, halaman `404.html` kustom, dan pesan cadangan jika JavaScript mati
@@ -45,7 +46,7 @@ Buka `admin.html` untuk:
 | Teknologi | Dipakai untuk |
 |---|---|
 | HTML5 | Struktur semua halaman: elemen semantik (`header`, `section`, `main`, `footer`), formulir, `details` untuk FAQ, dan `iframe` untuk peta |
-| CSS3 | Tampilan responsif: variabel CSS (`:root`) untuk tema pink, Grid dan Flexbox, media query, animasi (`@keyframes`), `clip-path`, dan `prefers-color-scheme` untuk mode gelap |
+| CSS3 | Tampilan responsif: variabel CSS (`:root`) untuk tema gradiasi hijau & pink, Grid dan Flexbox, media query, animasi (`@keyframes`), `clip-path`, dan `prefers-color-scheme` untuk mode gelap |
 | JavaScript (vanilla) | Semua logika tanpa framework dan tanpa library: kalkulator, keranjang, booking, lacak status, ulasan, dan admin |
 
 **Fitur browser (Web API) yang dipakai**
@@ -127,4 +128,4 @@ Dibuat oleh [MariaPeronika12](https://github.com/MariaPeronika12) sebagai proyek
 
 ## Terakhir diperbarui
 
-Desember 2026
+29 Desember 2026
