@@ -5,30 +5,43 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Admin – Bilas Laundry</title>
 <meta name="robots" content="noindex">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧺</text></svg>">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.svg">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#10B981">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
 .ring{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:8px 0 8px}
-.ring div{background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:16px}
-.ring b{display:block;font:800 26px "Bricolage Grotesque",sans-serif;color:var(--teal)}
+.ring div{background:var(--surface);border:2px solid var(--line);border-left:5px solid var(--green);border-radius:16px;padding:16px;box-shadow:0 6px 0 var(--pink-soft)}
+.ring b{display:block;font:800 26px "Bricolage Grotesque",sans-serif;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .ring span{color:var(--muted);font-size:14px}
-.kartu{background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:16px;margin-bottom:10px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.kartu{background:var(--surface);border:2px solid var(--line);border-left:5px solid var(--pink);border-radius:16px;padding:16px;margin-bottom:10px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;box-shadow:0 4px 0 var(--mint-soft)}
 .kartu small{display:block;color:var(--muted)}
 .aksi button,.tbl button{font:inherit;font-weight:600;cursor:pointer;padding:6px 12px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin-left:6px}
-.aksi button:hover,.tbl button:hover{border-color:var(--teal)}
+.aksi button:hover,.tbl button:hover{border-color:var(--green);background:var(--grad-soft)}
 .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .fgrid input,.fgrid select{width:100%;font:inherit;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
-.lunas{color:var(--teal);font-weight:600}.belum{color:#C2410C;font-weight:600}
-.info{background:var(--wash);border-radius:14px;padding:12px 16px;color:var(--muted);font-size:15px}
+.lunas{color:var(--green-deep);font-weight:600}.belum{color:var(--pink);font-weight:600}
+.info{background:var(--grad-soft);border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;color:var(--ink);font-size:15px}
 .cari-trx{width:100%;max-width:420px;font:inherit;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--ink);margin-bottom:14px}
 .aksi-bawah{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.btn-alt{background:var(--surface);color:var(--ink)}
+.btn-alt:hover{background:var(--pink-soft);color:var(--ink)}
 @media (max-width:640px){.fgrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header><a class="logo" href="./">Bilas Laundry · Admin</a><nav><a href="./">Ke situs</a></nav></header>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="logo" href="./"><span class="logo-badge" aria-hidden="true">🫧</span><span>Bilas Laundry · Admin</span></a>
+    <div class="nav-tools">
+      <button id="tema" class="tema" type="button" title="Ganti tema terang atau gelap" aria-label="Ganti tema terang atau gelap" aria-pressed="false">🌙</button>
+    </div>
+    <nav class="nav-links" aria-label="Navigasi admin"><a href="./">Ke situs</a></nav>
+  </div>
+</header>
+<div class="wrap" style="padding-top:18px">
   <p class="info">Data booking dan transaksi di halaman ini hanya tersimpan di browser perangkat ini, jadi belum tersambung antar-perangkat.</p>
 
   <section style="padding:28px 0 8px">
@@ -66,7 +79,7 @@
     <div class="scroll"><table class="tbl"><thead><tr><th>Tanggal</th><th>Pelanggan</th><th>Layanan</th><th>Metode</th><th>Total</th><th>Status</th></tr></thead><tbody id="isi-trx"></tbody></table></div>
     <div class="aksi-bawah">
       <button class="btn" id="csv" type="button" style="display:inline-block;width:auto">Unduh CSV</button>
-      <button class="btn" id="hapus-semua" type="button" style="display:inline-block;width:auto;background:var(--surface)">Hapus semua transaksi</button>
+      <button class="btn btn-alt" id="hapus-semua" type="button" style="display:inline-block;width:auto">Hapus semua transaksi</button>
     </div>
   </section>
 </div>
@@ -120,6 +133,14 @@
     a.download="transaksi-bilas-laundry.csv";a.click();URL.revokeObjectURL(a.href);
   });
   render();
+})();
+(function(){
+  var k="bilas_tema",d=document.documentElement,b=document.getElementById("tema"),t;
+  function pasang(x){d.setAttribute("data-theme",x);if(b){b.textContent=x=="dark"?"\u2600\uFE0F":"\uD83C\uDF19";b.setAttribute("aria-pressed",x=="dark")}}
+  try{t=localStorage.getItem(k)}catch(e){}
+  if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
+  pasang(t);
+  if(b)b.addEventListener("click",function(){t=t=="dark"?"light":"dark";pasang(t);try{localStorage.setItem(k,t)}catch(e){}});
 })();
 </script>
 </body>
