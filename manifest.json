@@ -4,8 +4,8 @@
   "description": "Cuci, setrika, antar-jemput. Hitung biaya dan pesan lewat WhatsApp. Booking jemput cucian, lacak status, paket langganan hemat.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#FFF5F8",
-  "theme_color": "#D6336C",
+  "background_color": "#F2FCF7",
+  "theme_color": "#10B981",
   "orientation": "portrait-primary",
   "scope": "./",
   "icons": [
