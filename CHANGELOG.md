@@ -2,12 +2,13 @@
 
 Semua perubahan penting pada proyek Bilas Laundry dicatat di sini.
 
-## Versi 4.0 – Tema gradiasi hijau & pink, busa sabun, dan interaksi baru
-- Ubah palet warna desain menjadi **gradiasi hijau & pink** di mode terang dan gelap (halaman utama, admin, bootstrap, 404, syarat, ikon SVG, dan manifest)
-- Tambah navbar kaca lengket, menu responsif, penanda gulir aktif, serta tombol pil pilih cepat jumlah cucian
-- Tambah efek busa sabun terbang bernuansa hijau-pink dan animasi goyang-goyang kenyal
-- Tambah kontrol `−` / `+` di keranjang dan pemulihan form booking
-- Perbarui cache Service Worker (`bilas-laundry-v7`) dan `sitemap.xml`
+## Versi 3.4 – Promo dan admin
+- Tambah pita promo Tahun Baru di atas halaman, bisa diklik untuk memakai kode HEMAT10
+- Item yang sama di keranjang digabung, jumlahnya dijumlahkan
+- Admin: tambah kartu pendapatan hari ini, pencarian transaksi, dan tombol hapus semua transaksi
+- Tambah FAQ accordion Bootstrap di bootstrap.html dan tautan Versi Bootstrap di footer
+- Tambah bagian Privasi data di halaman Syarat dan Ketentuan
+- Perbarui README dengan daftar teknologi yang digunakan
 
 ## Versi 3.3 – Layanan dan dokumentasi
 - Tambah kartu layanan cuci sepatu dan karpet, tampil dalam tiga kolom di layar lebar
