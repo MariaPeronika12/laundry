@@ -5,39 +5,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Syarat &amp; Ketentuan – Bilas Laundry</title>
 <meta name="description" content="Syarat dan ketentuan layanan Bilas Laundry: jam layanan, pembayaran, klaim, dan pembatalan.">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon-192.svg">
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#10B981">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧺</text></svg>">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
-.dok{max-width:780px;margin:0 auto;padding:36px 20px 60px}
-.dok-card{background:var(--surface);border:2px solid var(--ink);border-radius:22px;padding:28px;box-shadow:8px 8px 0 var(--green),13px 13px 0 rgba(236,72,153,.22);margin-top:20px}
-.dok h1{font-size:clamp(32px,5vw,46px);font-weight:800;margin:8px 0 6px}
-.dok-card h2{font-size:21px;margin:26px 0 8px}
-.dok-card h2:first-child{margin-top:0}
-.dok-card h2::after{display:none}
+.dok{max-width:760px;margin:0 auto;padding:12px 20px 60px}
+.dok h1{font-size:clamp(32px,5vw,46px);font-weight:800;margin:12px 0 6px}
+.dok h2{font-size:22px;margin:30px 0 8px}
 .dok p,.dok li{color:var(--muted)}
 .dok ul{padding-left:22px}
 </style>
 </head>
 <body>
-<header class="topbar">
-  <div class="wrap topbar-inner">
-    <a class="logo" href="./"><span class="logo-badge" aria-hidden="true">🫧</span><span>Bilas Laundry</span></a>
-    <div class="nav-tools">
-      <button id="tema" class="tema" type="button" title="Ganti tema terang atau gelap" aria-label="Ganti tema terang atau gelap" aria-pressed="false">🌙</button>
-    </div>
-    <nav class="nav-links" aria-label="Navigasi syarat"><a href="./">Kembali ke beranda</a></nav>
-  </div>
-</header>
+<div class="wrap">
+  <header>
+    <a class="logo" href="./">Bilas Laundry</a>
+    <nav><a href="./">Kembali ke beranda</a></nav>
+  </header>
+</div>
 
 <main class="dok">
-  <div class="hero-badge"><span class="wash-spin" aria-hidden="true">🧺</span> Ketentuan Layanan</div>
   <h1>Syarat &amp; Ketentuan</h1>
   <p>Dengan memesan layanan Bilas Laundry, Anda menyetujui ketentuan berikut.</p>
-  <div class="dok-card">
 
   <h2>1. Layanan dan jam operasional</h2>
   <ul>
@@ -81,21 +70,8 @@
 
   <h2>7. Kontak</h2>
   <p>Pertanyaan tentang ketentuan ini dapat dikirim lewat WhatsApp ke 0812-3456-7890.</p>
-  <a class="btn" href="./" style="display:inline-block;margin-top:20px">Kembali ke beranda</a>
-  </div>
 </main>
 
-<footer><div class="wrap">© <span id="tahun">2026</span> Bilas Laundry. <a href="./">Kembali ke beranda</a></div></footer>
-<script>
-(function(){
-  var k="bilas_tema",d=document.documentElement,b=document.getElementById("tema"),t;
-  function pasang(x){d.setAttribute("data-theme",x);if(b){b.textContent=x=="dark"?"\u2600\uFE0F":"\uD83C\uDF19";b.setAttribute("aria-pressed",x=="dark")}}
-  try{t=localStorage.getItem(k)}catch(e){}
-  if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
-  pasang(t);
-  if(b)b.addEventListener("click",function(){t=t=="dark"?"light":"dark";pasang(t);try{localStorage.setItem(k,t)}catch(e){}});
-  var th=document.getElementById("tahun");if(th)th.textContent=new Date().getFullYear();
-})();
-</script>
+<footer><div class="wrap">© 2027 Bilas Laundry. <a href="./" style="color:var(--teal);font-weight:600">Kembali ke beranda</a></div></footer>
 </body>
 </html>
